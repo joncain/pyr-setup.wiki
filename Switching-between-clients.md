@@ -1,0 +1,36 @@
+Once you have a client up and running, take the following actions to capture the state of the client environment.
+
+## Stop the container(s)
+
+## Create a branch from `main`
+
+```
+git checkout -b <client>
+```
+
+## Deinit submodules of pyr-gems
+This is required to add the `pyr-gems` dir to your local branch. Many of the gems are pulled from github and reside inside the bundle directory as a submodule.
+
+```
+sudo rm -rf pyr-gems/bundler/gems/*/.git
+```
+
+## Change ownership of pyr-gems
+
+```
+sudo chown -R $(id -u):$(id -g) pyr-gems
+```
+
+## Add & commit "persistent" directories to your branch
+
+```
+git add -f pyr-gems/ pyr-mongo/ pyr-mysql/
+git commit -m 'wip'
+```
+
+## IMPORTANT NOTE ABOUT SWITCHING BRANCHES
+In order to preserve the state of these directories when switching branches, it is imperative that you use the `-f` flag. This will destroy and local changes you have and checkout the branch in a clean state.
+
+```
+git checkout -f <branch-name>
+```
